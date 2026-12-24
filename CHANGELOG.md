@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0] - non publiée
+## [1.0.0] - 2026-12-24
 
 ### Ajouté
 - Classe commune `atscv` et six thèmes : classic, modern-minimal, compact, academic, tech, bilingual.
