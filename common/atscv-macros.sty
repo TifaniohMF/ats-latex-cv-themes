@@ -1,0 +1,117 @@
+% =====================================================================
+% atscv-macros.sty : commandes utilisées dans cv-content.tex
+% Aucune table, minipage ou boîte flottante : une seule colonne, et
+% l'ordre du code est l'ordre de lecture dans le PDF.
+% =====================================================================
+\ProvidesPackage{common/atscv-macros}[2026/12/24 v0.1]
+
+% --- Identité -----------------------------------------------------------
+\newcommand*\ats@name{}
+\newcommand*\ats@headline{}
+\newcommand*\ats@email{}
+\newcommand*\ats@phone{}
+\newcommand*\ats@location{}
+\newcommand*\ats@linkedin{}
+\newcommand*\ats@github{}
+\newcommand*\cvname[1]{\renewcommand*\ats@name{#1}}
+\newcommand*\cvheadline[1]{\renewcommand*\ats@headline{#1}}
+\newcommand*\cvemail[1]{\renewcommand*\ats@email{#1}}
+\newcommand*\cvphone[1]{\renewcommand*\ats@phone{#1}}
+\newcommand*\cvlocation[1]{\renewcommand*\ats@location{#1}}
+\newcommand*\cvlinkedin[1]{\renewcommand*\ats@linkedin{#1}} % identifiant seul
+\newcommand*\cvgithub[1]{\renewcommand*\ats@github{#1}}     % identifiant seul
+
+% --- En-tête (dans le corps de la page, pas dans le header PDF) ----------
+\newcommand*\cvheaderalign{\raggedright} % un thème peut mettre \centering
+\newif\ifats@sep
+% Ajoute " | " entre deux éléments non vides
+\newcommand\ats@item[2]{%
+  \ifx#1\@empty\else
+    \ifats@sep\ \textbar\ \fi\mbox{#2}\ats@septrue
+  \fi}
+
+\newcommand\makecvheader{%
+  \hypersetup{pdftitle={CV - \ats@name},pdfauthor={\ats@name}}%
+  \begingroup
+    \cvheaderalign
+    {\LARGE\bfseries\color{cvaccent}\ats@name\par}
+    \ifx\ats@headline\@empty\else\smallskip{\large\ats@headline\par}\fi
+    \smallskip
+    \ats@sepfalse
+    \ats@item\ats@location{\ats@location}%
+    \ats@item\ats@phone{\ats@phone}%
+    \ats@item\ats@email{\href{mailto:\ats@email}{\ats@email}}\par
+    \ats@sepfalse % deuxième ligne : liens, affichés en toutes lettres
+    \ats@item\ats@linkedin{\href{https://www.linkedin.com/in/\ats@linkedin}%
+      {linkedin.com/in/\ats@linkedin}}%
+    \ats@item\ats@github{\href{https://github.com/\ats@github}%
+      {github.com/\ats@github}}\par
+  \endgroup}
+
+% --- Sections -------------------------------------------------------------
+% \cvsection{experience} : la clé choisit le titre standard traduit
+\newcommand*\cvsection[1]{\section*{\csname ats@title@#1\endcsname}}
+
+% --- Listes ----------------------------------------------------------------
+\newlist{cvitems}{itemize}{1}
+\setlist[cvitems]{label=\textbullet,leftmargin=1.4em,
+  topsep=2pt,itemsep=1pt,parsep=0pt}
+
+% --- Entrées ---------------------------------------------------------------
+% \cventry{poste ou diplôme}{organisme}{lieu}{dates}
+% Les dates suivent le texte (pas de \hfill) pour rester sur la bonne entrée.
+\newcommand\cventry[4]{%
+  \par\addvspace{6pt}%
+  {\bfseries #1\par}\nopagebreak
+  {#2, #3 \textbar\ #4\par}\nopagebreak}
+
+% \cvproject{nom}{technologies}{dates}
+\newcommand\cvproject[3]{%
+  \par\addvspace{6pt}%
+  {\bfseries #1\par}\nopagebreak
+  {#2 \textbar\ #3\par}\nopagebreak}
+
+% \cvskill{catégorie}{liste}
+\newcommand\cvskill[2]{{\textbf{#1\cvtr{~}{}:} #2\par}}
+% \cvlanguage{langue}{niveau}
+\newcommand\cvlanguage[2]{{#1\cvtr{~}{}: #2\par}}
+% \cvcert{intitulé}{organisme}{date}
+\newcommand\cvcert[3]{{#1, #2 \textbar\ #3\par}}
+
+% --- Publications : \cvpub{auteurs}{titre}{support}{année} ----------------
+\newcommand\cvpub[4]{%
+  \par\addvspace{3pt}{#1. #2. \textit{#3}, #4.\par}}
+
+% --- Blocs de contenu et ordre d'affichage -------------------------------
+% \cvblock{clé}{contenu} mémorise une section ; \makecv imprime l'en-tête
+% puis les blocs dans l'ordre choisi par le thème (ou par \cvorder).
+\newcommand*\ats@order{summary,experience,education,projects,skills,%
+  languages,certifications,research,publications}
+% Liste de clés séparées par des virgules, sans espaces.
+\newcommand*\cvorder[1]{\renewcommand*\ats@order{#1}}
+\newcommand*\ats@defined{}
+\newcommand\cvblock[2]{%
+  \@ifundefined{ats@title@#1}
+    {\PackageError{atscv}{Section inconnue : #1}{Voir atscv-i18n.sty}}
+    {\expandafter\long\expandafter\def\csname ats@block@#1\endcsname{#2}%
+     \g@addto@macro\ats@defined{#1,}}}
+\newcommand\makecv{%
+  \makecvheader
+  \@for\ats@key:=\ats@order\do{%
+    \@ifundefined{ats@block@\ats@key}{}{%
+      \cvsection{\ats@key}%
+      \csname ats@block@\ats@key\endcsname\par
+      \expandafter\global\expandafter\let
+        \csname ats@block@\ats@key\endcsname\relax}}%
+  % Signale un bloc rempli mais absent de l'ordre d'affichage.
+  \@for\ats@key:=\ats@defined\do{%
+    \ifx\ats@key\@empty\else
+      \@ifundefined{ats@block@\ats@key}{}{%
+        \PackageWarning{atscv}{Section non affichee : \ats@key}}%
+    \fi}}
+
+% --- Lien de dépôt : \cvrepo{nom-du-depot}, après \cvproject ----------------
+% L'adresse est écrite en entier pour rester lisible sur papier et par un ATS.
+\newcommand\cvrepo[1]{%
+  {\href{https://github.com/\ats@github/\detokenize{#1}}%
+    {github.com/\ats@github/\detokenize{#1}}\par}\nopagebreak}

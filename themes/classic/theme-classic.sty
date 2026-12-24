@@ -1,0 +1,15 @@
+% =====================================================================
+% Thème "classic" : serif, en-tête centré, titres soulignés d'un filet.
+% Adapté aux candidatures formelles (banque, administration, université).
+% =====================================================================
+\ProvidesPackage{themes/classic/theme-classic}[2026/12/24 v0.1]
+
+\geometry{margin=2cm}
+\definecolor{cvaccent}{HTML}{1F3A5F}   % bleu nuit, lisible en noir et blanc
+\renewcommand*\cvheaderalign{\centering}
+
+% Le filet est un dessin : il n'ajoute aucun texte à l'extraction.
+\titleformat{\section}
+  {\large\bfseries\color{cvaccent}}{}{0pt}{}
+  [\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{2pt}

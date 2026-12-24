@@ -1,0 +1,9 @@
+% Exemple du thème classic. À compiler depuis la racine du dépôt :
+%   mkdir -p build
+%   pdflatex -output-directory=build -jobname=classic themes/classic/main.tex
+\documentclass[fr]{common/atscv}   % [en] + examples/en pour la version anglaise
+\atstheme{classic}
+\begin{document}
+\input{examples/fr/cv-content}
+\makecv
+\end{document}

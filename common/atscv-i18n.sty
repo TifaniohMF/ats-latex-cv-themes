@@ -1,0 +1,22 @@
+% =====================================================================
+% atscv-i18n.sty : titres de sections standards en français et anglais
+% =====================================================================
+\ProvidesPackage{common/atscv-i18n}[2026/12/24 v0.1]
+
+% \cvtr{texte français}{english text} : texte selon la langue choisie
+\def\ats@fr{fr}
+\ifx\ats@lang\ats@fr
+  \newcommand\cvtr[2]{#1}
+\else
+  \newcommand\cvtr[2]{#2}
+\fi
+
+\newcommand*\ats@title@summary{\cvtr{Profil}{Summary}}
+\newcommand*\ats@title@experience{\cvtr{Expérience}{Experience}}
+\newcommand*\ats@title@education{\cvtr{Formation}{Education}}
+\newcommand*\ats@title@skills{\cvtr{Compétences}{Skills}}
+\newcommand*\ats@title@projects{\cvtr{Projets}{Projects}}
+\newcommand*\ats@title@languages{\cvtr{Langues}{Languages}}
+\newcommand*\ats@title@certifications{\cvtr{Certifications}{Certifications}}
+\newcommand*\ats@title@research{\cvtr{Intérêts de recherche}{Research Interests}}
+\newcommand*\ats@title@publications{Publications}

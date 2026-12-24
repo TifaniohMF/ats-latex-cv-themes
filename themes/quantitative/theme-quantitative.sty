@@ -1,0 +1,49 @@
+% =====================================================================
+% Thème QUANTITATIVE
+% Pour mathématiques, statistiques, optimisation et data science.
+% Style technique, sobre et structuré.
+% =====================================================================
+
+\ProvidesPackage{theme-quantitative}[2026/12/24 v1.0]
+
+% --- Mise en page -----------------------------------------------------
+\geometry{
+    top=1.8cm,
+    bottom=1.8cm,
+    left=1.9cm,
+    right=1.9cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+% --- Couleur ----------------------------------------------------------
+\definecolor{cvaccent}{HTML}{176B67}
+
+% --- En-tête ----------------------------------------------------------
+\renewcommand*\cvheaderalign{\raggedright}
+
+% --- Sections ---------------------------------------------------------
+\titleformat{\section}
+    {\large\bfseries\color{cvaccent}}
+    {}
+    {0pt}
+    {}
+    [\vspace{2pt}\titlerule]
+
+\titlespacing*{\section}
+    {0pt}
+    {9pt}
+    {4pt}
+
+% --- Listes -----------------------------------------------------------
+\setlist[cvitems]{
+    label=\textbullet,
+    leftmargin=1.4em,
+    topsep=2pt,
+    itemsep=2pt,
+    parsep=0pt
+}
+
+% --- Paragraphes ------------------------------------------------------
+\renewcommand{\familydefault}{\sfdefault}

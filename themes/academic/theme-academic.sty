@@ -1,0 +1,27 @@
+% =====================================================================
+% Thème "academic" : étudiant et recherche (master, bourse, laboratoire).
+% La recherche et la formation passent avant l'expérience.
+% =====================================================================
+\ProvidesPackage{themes/academic/theme-academic}[2026/12/24 v0.1]
+
+\geometry{margin=2.2cm}
+\definecolor{cvaccent}{HTML}{5A1F1F}
+\renewcommand*\cvheaderalign{\raggedright}
+
+\cvorder{summary,research,education,publications,projects,experience,%
+  skills,languages,certifications}
+
+% Sous XeLaTeX et LuaLaTeX, les petites capitales sont une police à part.
+\ifPDFTeX
+  \newcommand*\cvsmallcaps{\scshape}
+\else
+  % Cette police n'a pas de ligatures à désactiver : réglage mis de côté.
+  \defaultfontfeatures{}
+  \newfontfamily\cvsmallcaps{lmromancaps10-regular.otf}
+  \defaultfontfeatures{Ligatures={TeX,NoCommon}}
+\fi
+
+\titleformat{\section}
+  {\large\cvsmallcaps\color{cvaccent}}{}{0pt}{}
+  [\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{3pt}

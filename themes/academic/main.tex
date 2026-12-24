@@ -1,0 +1,9 @@
+% Exemple du thème academic. À compiler depuis la racine du dépôt :
+%   mkdir -p build
+%   pdflatex -output-directory=build -jobname=academic themes/academic/main.tex
+\documentclass[fr]{common/atscv}   % [en] + examples/en pour la version anglaise
+\atstheme{academic}
+\begin{document}
+\input{examples/fr/cv-content}
+\makecv
+\end{document}

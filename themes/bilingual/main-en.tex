@@ -1,0 +1,9 @@
+% Thème bilingual, version [en]. À compiler depuis la racine du dépôt :
+%   mkdir -p build
+%   pdflatex -output-directory=build -jobname=bilingual-en themes/bilingual/main-en.tex
+\documentclass[en]{common/atscv}
+\atstheme{bilingual}
+\begin{document}
+\input{examples/bilingual/cv-content}
+\makecv
+\end{document}

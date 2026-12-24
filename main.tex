@@ -1,0 +1,16 @@
+% Point d'entrée. Langue : [fr] ou [en].
+\documentclass[en]{common/atscv}
+
+\atstheme{classic}   % <-- la seule ligne à changer pour changer de thème
+
+% Personnalisation facultative :
+% \definecolor{cvaccent}{HTML}{7A1F1F}
+% \geometry{margin=1.8cm}
+
+\begin{document}
+% Vos vraies données (ignorées par Git) sont prioritaires si elles existent.
+\IfFileExists{mon-cv/cv-content.tex}
+  {\input{mon-cv/cv-content}}
+  {\input{cv-content}}
+\makecv
+\end{document}

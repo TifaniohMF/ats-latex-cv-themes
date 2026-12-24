@@ -1,0 +1,18 @@
+% =====================================================================
+% Thème "tech" : développeur et data. Compétences et projets en premier.
+% Texte sans empattements, titres en chasse fixe (clin d'oeil au code).
+% =====================================================================
+\ProvidesPackage{themes/tech/theme-tech}[2026/12/24 v0.1]
+
+\renewcommand*\familydefault{\sfdefault}
+\geometry{margin=1.8cm}
+\definecolor{cvaccent}{HTML}{1B5E20}   % vert foncé, lisible à l'impression
+\renewcommand*\cvheaderalign{\raggedright}
+
+\cvorder{summary,skills,projects,experience,education,certifications,%
+  languages,research,publications}
+
+\titleformat{\section}
+  {\large\ttfamily\bfseries\color{cvaccent}}{}{0pt}{}
+  [\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{3pt}

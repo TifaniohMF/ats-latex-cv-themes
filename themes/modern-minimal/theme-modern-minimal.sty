@@ -1,0 +1,23 @@
+% =====================================================================
+% Thème "modern-minimal" : sans empattements, aligné à gauche, aéré.
+% Aucun filet ni ornement : la hiérarchie vient de la taille, de la
+% couleur et des espaces. Adapté au numérique, au conseil, aux startups.
+% =====================================================================
+\ProvidesPackage{themes/modern-minimal/theme-modern-minimal}[2026/12/24 v0.1]
+
+% TeX Gyre Heros (proche d'Helvetica) si installée, sinon Latin Modern Sans.
+\ifPDFTeX
+  \IfFileExists{tgheros.sty}{\RequirePackage{tgheros}}{}
+\else
+  \IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{}
+\fi
+\renewcommand*\familydefault{\sfdefault}
+
+\geometry{margin=2.2cm}
+\definecolor{cvaccent}{HTML}{0F6E6E}   % sarcelle foncé, contraste suffisant
+\renewcommand*\cvheaderalign{\raggedright}
+\linespread{1.08}
+
+\titleformat{\section}
+  {\large\bfseries\color{cvaccent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{3pt}

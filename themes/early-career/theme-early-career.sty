@@ -1,0 +1,46 @@
+% =====================================================================
+% Thème EARLY CAREER
+% Pour étudiants, stagiaires et jeunes diplômés.
+% Présentation compacte, lisible et professionnelle.
+% =====================================================================
+
+\ProvidesPackage{theme-early-career}[2026/12/24 v1.0]
+
+% --- Mise en page -----------------------------------------------------
+\geometry{
+    top=1.55cm,
+    bottom=1.55cm,
+    left=1.75cm,
+    right=1.75cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+
+% --- Couleur ----------------------------------------------------------
+\definecolor{cvaccent}{HTML}{24527A}
+
+% --- En-tête ----------------------------------------------------------
+\renewcommand*\cvheaderalign{\raggedright}
+
+% --- Titres des sections ---------------------------------------------
+\titleformat{\section}
+    {\large\bfseries\color{cvaccent}}
+    {}
+    {0pt}
+    {}
+    [\vspace{1pt}\titlerule]
+
+\titlespacing*{\section}
+    {0pt}
+    {7pt}
+    {3pt}
+
+% --- Espacement des listes -------------------------------------------
+\setlist[cvitems]{
+    label=\textbullet,
+    leftmargin=1.3em,
+    topsep=1pt,
+    itemsep=1pt,
+    parsep=0pt
+}

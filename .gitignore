@@ -1,0 +1,10 @@
+build/
+mon-cv/
+*.aux
+*.log
+*.out
+*.fls
+*.synctex.gz
+__pycache__/
+# PDF compilés à la racine : ils peuvent contenir vos vraies données
+/*.pdf

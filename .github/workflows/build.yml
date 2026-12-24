@@ -1,0 +1,31 @@
+name: Build et test ATS
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [pdflatex, xelatex, lualatex]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Installer TeX Live et poppler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            lmodern fonts-lmodern tex-gyre poppler-utils \
+            texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-xetex texlive-luatex
+      - name: Compiler et tester
+        run: make test ENGINE=${{ matrix.engine }}
+      - name: Publier les PDF
+        uses: actions/upload-artifact@v7
+        with:
+          name: cv-${{ matrix.engine }}
+          path: build/*.pdf
+          if-no-files-found: error

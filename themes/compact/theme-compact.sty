@@ -1,0 +1,35 @@
+% =====================================================================
+% Thème "compact" : CV bien rempli sur UNE page.
+% Corps en 10 pt (jamais moins), marges de 1,4 cm, entrées resserrées.
+% =====================================================================
+\ProvidesPackage{themes/compact/theme-compact}[2026/12/24 v0.1]
+
+% Fixé par le thème : main.tex n'a toujours qu'une ligne à changer.
+\renewcommand\normalsize{\@setfontsize\normalsize{10pt}{12pt}}
+\normalsize
+
+\geometry{margin=1.4cm}
+\definecolor{cvaccent}{HTML}{222222}
+\renewcommand*\cvheaderalign{\centering}
+
+\titleformat{\section}
+  {\normalsize\bfseries\color{cvaccent}}{}{0pt}{}
+  [\vspace{0pt}\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+
+% La version étoilée ajoute ces réglages sans effacer les puces.
+\setlist*[cvitems]{topsep=1pt,itemsep=0pt}
+
+% Titre et organisme sur la même ligne : une ligne gagnée par entrée.
+\renewcommand\cventry[4]{%
+  \par\addvspace{3pt}%
+  {\textbf{#1}, #2, #3 \textbar\ #4\par}\nopagebreak}
+\renewcommand\cvproject[3]{%
+  \par\addvspace{3pt}%
+  {\textbf{#1}, #2 \textbar\ #3\par}\nopagebreak}
+
+% Prévient si le contenu dépasse une page (sans bloquer la compilation).
+\AtEndDocument{%
+  \ifnum\value{page}>1
+    \PackageWarningNoLine{theme-compact}{Le CV depasse une page : raccourcissez le contenu}%
+  \fi}
