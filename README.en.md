@@ -20,7 +20,8 @@ Write your CV once, switch themes by editing one line.
 
 | quantitative | early-career | international |
 | --- | --- | --- |
-| | | |
+| ![quantitative](docs/previews/quantitative.png) | ![early-career](docs/previews/early-career.png) | ![international](docs/previews/international.png) |
+| Math Profile | Occupation | International Scholarship |
 
 ## Install
 

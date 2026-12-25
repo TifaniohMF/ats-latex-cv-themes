@@ -20,7 +20,8 @@ Vous écrivez votre CV une fois, puis changez de thème en modifiant une ligne.
 
 | quantitative | early-career | international |
 | --- | --- | --- |
-| | | |
+| ![quantitative](docs/previews/quantitative.png) | ![early-career](docs/previews/early-career.png) | ![international](docs/previews/international.png) |
+| Profil mathématiques | Profession | Bourse internationale |
 
 ## Installation
 
