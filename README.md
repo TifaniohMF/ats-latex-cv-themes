@@ -10,17 +10,17 @@ Vous écrivez votre CV une fois, puis changez de thème en modifiant une ligne.
 
 | classic | modern-minimal | compact |
 |---|---|---|
-| ![classic](docs/previews/classic.png) | ![modern-minimal](docs/previews/modern-minimal.png) | ![compact](docs/previews/compact.png) |
+| ![classic](docs/previews/classic-fr.jpg) | ![modern-minimal](docs/previews/modern-minimal-fr.jpg) | ![compact](docs/previews/compact-fr.jpg) |
 | Candidatures formelles | Numérique, conseil | Une page bien remplie |
 
 | academic | tech | bilingual |
 |---|---|---|
-| ![academic](docs/previews/academic.png) | ![tech](docs/previews/tech.png) | ![bilingual](docs/previews/bilingual.png) |
+| ![academic](docs/previews/academic-fr.jpg) | ![tech](docs/previews/tech-fr.jpg) | ![bilingual](docs/previews/bilingual-fr.jpg) |
 | Master, recherche | Développeur, data | Une source, FR et EN |
 
 | quantitative | early-career | international |
 | --- | --- | --- |
-| ![quantitative](docs/previews/quantitative.png) | ![early-career](docs/previews/early-career.png) | ![international](docs/previews/international.png) |
+| ![quantitative](docs/previews/quantitative-fr.jpg) | ![early-career](docs/previews/early-career-fr.jpg) | ![international](docs/previews/international-fr.jpg) |
 | Profil mathématiques | Profession | Bourse internationale |
 
 ## Installation

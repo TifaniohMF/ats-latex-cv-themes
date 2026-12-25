@@ -10,17 +10,17 @@ Write your CV once, switch themes by editing one line.
 
 | classic | modern-minimal | compact |
 |---|---|---|
-| ![classic](docs/previews/classic.png) | ![modern-minimal](docs/previews/modern-minimal.png) | ![compact](docs/previews/compact.png) |
+| ![classic](docs/previews/classic-fr.jpg) | ![modern-minimal](docs/previews/modern-minimal-fr.jpg) | ![compact](docs/previews/compact-fr.jpg) |
 | Formel Candidate | Numeric, advice | A page full well |
 
 | academic | tech | bilingual |
 |---|---|---|
-| ![academic](docs/previews/academic.png) | ![tech](docs/previews/tech.png) | ![bilingual](docs/previews/bilingual.png) |
+| ![academic](docs/previews/academic-fr.jpg) | ![tech](docs/previews/tech-fr.jpg) | ![bilingual](docs/previews/bilingual-fr.jpg) |
 | Master, search | Développeur, data | A source, FR et EN |
 
 | quantitative | early-career | international |
 | --- | --- | --- |
-| ![quantitative](docs/previews/quantitative.png) | ![early-career](docs/previews/early-career.png) | ![international](docs/previews/international.png) |
+| ![quantitative](docs/previews/quantitative-fr.jpg) | ![early-career](docs/previews/early-career-fr.jpg) | ![international](docs/previews/international-fr.jpg) |
 | Math Profile | Occupation | International Scholarship |
 
 ## Install
