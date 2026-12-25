@@ -56,6 +56,8 @@ Version anglaise : `\documentclass[en]{common/atscv}` avec un contenu en anglais
 
 ## Overleaf
 
+[Ouvrir dans Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/TifaniohMF/ats-latex-cv-themes/releases/download/v1.0.0/ats-latex-cv-themes.zip) (actif après la release v1.0.0).
+
 Importez le dépôt au format ZIP (*New Project > Upload Project*), gardez `main.tex` comme document principal
 et le compilateur pdfLaTeX.
 

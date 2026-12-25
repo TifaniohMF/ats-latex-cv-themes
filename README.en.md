@@ -53,6 +53,9 @@ In `Main.Tex`:
 English version: `\DocumentClass[en]{common/atscv}` with English content or written with `\CVTR`. 
 
 ## Overleaf
+
+[Open in Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/TifaniohMF/ats-latex-cv-themes/releases/download/v1.0.0/ats-latex-cv-themes.zip) (active after release v1.0.0).
+
  Import the repository in ZIP format (*New Project > Upload Project*), keep `Main.Tex` as the main document and the PDFLatex compiler. 
 
 ## Deposit Orders 
