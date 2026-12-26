@@ -70,6 +70,7 @@ English version: `\DocumentClass[en]{common/atscv}` with English content or writ
 | `Make Themes Engine=XelateX` | Other motor (`LualateX` too) | 
 
 ## Limit
+
  No CV can guarantee to pass all ATS. `Make test` checks the text extraction, not the behavior of a given recruitment software.
 
 ## Documentation
