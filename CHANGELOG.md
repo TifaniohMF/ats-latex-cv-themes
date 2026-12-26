@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.1.0] - non publiée
+## [1.1.0] - 2026-12-26
 
 ### Ajouté
 - Lettre de motivation assortie à tous les thèmes (FR, EN, bilingue), `make letter`.
