@@ -1,7 +1,11 @@
 % Point d'entrée. Langue : [fr] ou [en].
-\documentclass[fr]{common/atscv}
+% Valeurs par défaut. mon-cv/settings.tex (écrit par l'assistant) les remplace.
+\def\cvmylang{fr}
+\def\cvmytheme{classic}   % <-- la seule ligne à changer pour changer de thème
+\IfFileExists{mon-cv/settings.tex}{\input{mon-cv/settings}}{}
 
-\atstheme{classic}   % <-- la seule ligne à changer pour changer de thème
+\edef\next{\noexpand\documentclass[\cvmylang]{common/atscv}}\next
+\edef\next{\noexpand\atstheme{\cvmytheme}}\next
 
 % Personnalisation facultative :
 % \definecolor{cvaccent}{HTML}{7A1F1F}

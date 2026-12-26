@@ -31,6 +31,6 @@ Bilingual text: `\cvtr{texte français}{English text}` follows the `[fr]` or `[e
 ## Cover letter
 
 Fill in `mon-cv/letter-content.tex` (template: `examples/en/letter-content.tex`), pick the same theme
-in `letter.tex`, set `[en]`, then run `pdflatex letter.tex` or `make letter`.
+and `\def\cvmylang{en}` in `letter.tex` (or in `mon-cv/settings.tex`), then run `pdflatex letter.tex` or `make letter`.
 Commands: `\cvrecipient`, `\cvdate`, `\cvsubject`, `\cvopening`, `\cvletterbody`, `\cvclosing`.
 Contact details come from the CV.

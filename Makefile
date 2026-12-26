@@ -1,10 +1,13 @@
-# Cibles : make cv | letter | letters | themes | test | previews | clean
+# Cibles : make assistant | cv | letter | letters | themes | test | previews | clean
 # Autre moteur : make themes ENGINE=xelatex (ou lualatex)
 ENGINE ?= pdflatex
 THEMES := $(notdir $(wildcard themes/*))
 LANGS  := fr en
 
-.PHONY: cv letter letters themes test previews clean
+.PHONY: assistant cv letter letters themes test previews clean
+
+assistant:     ## crée votre CV en répondant à des questions
+	python3 scripts/assistant.py
 
 cv:            ## votre CV (main.tex) -> build/main.pdf
 	@mkdir -p build
@@ -24,6 +27,7 @@ themes:        ## tous les exemples, FR et EN
 
 test: themes letters   ## compile puis vérifie l'extraction du texte
 	python3 scripts/test_ats.py
+	python3 scripts/test_assistant.py $(ENGINE)
 
 previews: themes   ## captures PNG pour le README
 	@mkdir -p docs/previews

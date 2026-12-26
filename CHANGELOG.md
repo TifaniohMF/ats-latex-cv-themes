@@ -1,6 +1,16 @@
 # Changelog
 
-## [1.1.0] - 2026-12-26
+## [1.2.0] - non publiée
+
+### Ajouté
+- Assistant bilingue `scripts/assistant.py` (CV et lettre), avec sauvegarde de l'ancienne version.
+- `mon-cv/settings.tex` pour le thème et la langue.
+- Test de l'assistant, guides d'installation PC et Termux.
+
+### Modifié
+- README réécrits, avec démarrage rapide et galerie.
+
+## [1.1.0] - non publiée
 
 ### Ajouté
 - Lettre de motivation assortie à tous les thèmes (FR, EN, bilingue), `make letter`.

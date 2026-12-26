@@ -1,6 +1,6 @@
 # Personnalisation
 
-Dans `main.tex`, après `\atstheme{...}` et avant `\begin{document}` :
+Dans `main.tex`, juste avant `\begin{document}` :
 
 ```latex
 \definecolor{cvaccent}{HTML}{7A1F1F}                     % couleur
@@ -14,5 +14,5 @@ Une section remplie mais absente de `\cvorder` déclenche un avertissement.
 
 1. Copiez `themes/classic` vers `themes/mon-theme`.
 2. Renommez le style en `theme-mon-theme.sty`.
-3. Mettez à jour `\ProvidesPackage{themes/mon-theme/theme-mon-theme}` et `\atstheme{mon-theme}`.
+3. Mettez à jour `\ProvidesPackage{themes/mon-theme/theme-mon-theme}` et `\def\cvmytheme{mon-theme}` dans `main.tex`.
 4. Lancez `make test` : le nouveau thème est détecté automatiquement.
