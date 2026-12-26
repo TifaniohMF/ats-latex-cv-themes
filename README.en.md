@@ -55,7 +55,7 @@ English version: `\DocumentClass[en]{common/atscv}` with English content or writ
 
 ## Overleaf
 
-[Open in Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/TifaniohMF/ats-latex-cv-themes/releases/download/v1.0.0/ats-latex-cv-themes.zip) (active after release v1.0.0).
+[Open in Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/TifaniohMF/ats-latex-cv-themes/releases/latest/download/ats-latex-cv-themes.zip) (active after release v1.0.0).
 
  Import the repository in ZIP format (*New Project > Upload Project*), keep `Main.Tex` as the main document and the PDFLatex compiler. 
 
@@ -78,3 +78,7 @@ English version: `\DocumentClass[en]{common/atscv}` with English content or writ
 [Usage](docs/en/usage.md) · [ATS good practices](docs/en/ats.md) ·
 [Customization](docs/en/customization.md) · [FAQ](docs/en/faq.md) ·
 [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
+
+## Cover letter
+
+Matches every theme: `pdflatex letter.tex` (see [Usage](docs/en/usage.md)).

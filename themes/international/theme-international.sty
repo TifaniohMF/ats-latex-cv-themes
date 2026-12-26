@@ -4,7 +4,7 @@
 % Design neutre, sobre et professionnel.
 % =====================================================================
 
-\ProvidesPackage{theme-international}[2026/12/24 v1.0]
+\ProvidesPackage{themes/international/theme-international}[2026/12/24 v1.0]
 
 % --- Mise en page -----------------------------------------------------
 \geometry{
@@ -17,6 +17,9 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{2pt}
 
+% --- Ordre des sections ----------------------------------------------
+\cvorder{summary,experience,education,skills,languages,projects,certifications,research,publications}
+
 % --- Couleur ----------------------------------------------------------
 \definecolor{cvaccent}{HTML}{263F5B}
 
@@ -24,12 +27,10 @@
 \renewcommand*\cvheaderalign{\raggedright}
 
 % --- Sections ---------------------------------------------------------
+% Sans filet, grands titres : sobre dans tous les pays.
 \titleformat{\section}
-    {\large\bfseries\color{cvaccent}}
-    {}
-    {0pt}
-    {}
-    [\vspace{2pt}\titlerule]
+    {\Large\bfseries\color{cvaccent}}
+    {}{0pt}{}
 
 \titlespacing*{\section}
     {0pt}

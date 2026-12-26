@@ -81,17 +81,40 @@ def check(theme, lang):
     return errors
 
 
+def check_letter(theme, lang):
+    pdf = ROOT / "build" / f"{theme}-{lang}-letter.pdf"
+    if not pdf.exists():
+        return [f"PDF absent : {pdf.name} (lancez make letters)"]
+    text = subprocess.run(
+        ["pdftotext", "-enc", "UTF-8", str(pdf), "-"],
+        check=True, capture_output=True, encoding="utf-8").stdout
+    errors = []
+    name = "Camille Exemple"
+    subject, opening = {"fr": ("Objet", "Madame, Monsieur,"),
+                        "en": ("Subject", "Dear Hiring Manager,")}[lang]
+    positions = [text.find(name), text.find(subject), text.find(opening),
+                 text.rfind(name)]
+    if -1 in positions or positions != sorted(set(positions)):
+        errors.append("ordre de lecture : en-tête, objet, appel, signature")
+    if any("\ufb00" <= c <= "\ufb06" or c == "\ufffd" for c in text):
+        errors.append("ligature ou caractère perdu")
+    if text.count("\f") > 1:
+        errors.append("la lettre d'exemple dépasse une page")
+    return errors
+
+
 def main():
     themes = sorted(p.name for p in (ROOT / "themes").iterdir() if p.is_dir())
-    failed = 0
+    failed = total = 0
     for theme in themes:
         for lang in LANGS:
-            errors = check(theme, lang)
-            print(f"{'ECHEC' if errors else 'OK   '} {theme}-{lang}")
-            for error in errors:
-                print(f"      - {error}")
-            failed += bool(errors)
-    total = len(themes) * len(LANGS)
+            for suffix, checker in (("", check), ("-letter", check_letter)):
+                errors = checker(theme, lang)
+                print(f"{'ECHEC' if errors else 'OK   '} {theme}-{lang}{suffix}")
+                for error in errors:
+                    print(f"      - {error}")
+                failed += bool(errors)
+                total += 1
     print(f"\n{total - failed}/{total} PDF conformes")
     return 1 if failed else 0
 

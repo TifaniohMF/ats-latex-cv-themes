@@ -32,3 +32,10 @@ Les listes à puces utilisent `\begin{cvitems} \item ... \end{cvitems}`.
 
 `\cvtr{texte français}{English text}` affiche la version correspondant à `[fr]` ou `[en]`.
 Voir `examples/bilingual/cv-content.tex`.
+
+## Lettre de motivation
+
+Remplissez `mon-cv/letter-content.tex` (modèle : `letter-content.tex`), choisissez dans `letter.tex`
+le même thème que le CV, puis lancez `pdflatex letter.tex` ou `make letter`.
+Commandes : `\cvrecipient`, `\cvdate`, `\cvsubject`, `\cvopening`, `\cvletterbody`, `\cvclosing`.
+Les coordonnées sont reprises du CV.

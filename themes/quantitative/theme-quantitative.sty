@@ -4,7 +4,7 @@
 % Style technique, sobre et structuré.
 % =====================================================================
 
-\ProvidesPackage{theme-quantitative}[2026/12/24 v1.0]
+\ProvidesPackage{themes/quantitative/theme-quantitative}[2026/12/24 v1.0]
 
 % --- Mise en page -----------------------------------------------------
 \geometry{
@@ -17,6 +17,9 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{2pt}
 
+% --- Ordre des sections ----------------------------------------------
+\cvorder{summary,research,skills,education,projects,publications,experience,certifications,languages}
+
 % --- Couleur ----------------------------------------------------------
 \definecolor{cvaccent}{HTML}{176B67}
 
@@ -24,12 +27,10 @@
 \renewcommand*\cvheaderalign{\raggedright}
 
 % --- Sections ---------------------------------------------------------
+% Filet au-dessus du titre : chaque bloc se lit comme un énoncé.
 \titleformat{\section}
-    {\large\bfseries\color{cvaccent}}
-    {}
-    {0pt}
-    {}
-    [\vspace{2pt}\titlerule]
+    {\titlerule\vspace{4pt}\large\bfseries\color{cvaccent}}
+    {}{0pt}{}
 
 \titlespacing*{\section}
     {0pt}

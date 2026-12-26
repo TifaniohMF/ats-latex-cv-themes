@@ -1,0 +1,15 @@
+% Lettre de motivation. Même thème et mêmes coordonnées que le CV.
+\documentclass[fr]{common/atscv}
+
+\atstheme{classic}   % <-- mettez le même thème que dans main.tex
+
+\begin{document}
+% Coordonnées reprises du CV.
+\IfFileExists{mon-cv/cv-content.tex}
+  {\input{mon-cv/cv-content}}
+  {\input{cv-content}}
+\IfFileExists{mon-cv/letter-content.tex}
+  {\input{mon-cv/letter-content}}
+  {\input{letter-content}}
+\makecoverletter
+\end{document}

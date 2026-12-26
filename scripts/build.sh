@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compile l'exemple d'un thème : scripts/build.sh THEME LANGUE [pdflatex|xelatex|lualatex]
+# Compile l'exemple d'un thème : scripts/build.sh THEME LANGUE [pdflatex|xelatex|lualatex] [cv|letter]
 # Résultat : build/THEME-LANGUE.pdf
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -9,13 +9,21 @@ engine=${3:-pdflatex}
 data="examples/$lang/cv-content"
 [ "$theme" = bilingual ] && data="examples/bilingual/cv-content"
 job="$theme-$lang"
+kind=${4:-cv}
+body='\makecv'
+if [ "$kind" = letter ]; then
+  folder=$lang
+  [ "$theme" = bilingual ] && folder=bilingual
+  body="\\input{examples/$folder/letter-content}\\makecoverletter"
+  job="$job-letter"
+fi
 mkdir -p build/src
 cat > "build/src/$job.tex" <<TEX
 \\documentclass[$lang]{common/atscv}
 \\atstheme{$theme}
 \\begin{document}
 \\input{$data}
-\\makecv
+$body
 \\end{document}
 TEX
 if ! "$engine" -interaction=nonstopmode -halt-on-error \

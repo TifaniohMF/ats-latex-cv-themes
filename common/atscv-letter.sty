@@ -1,0 +1,34 @@
+% =====================================================================
+% atscv-letter.sty : lettre de motivation assortie au CV
+% L'en-tête, la police et les couleurs viennent du thème choisi.
+% =====================================================================
+\ProvidesPackage{common/atscv-letter}[2026/12/26 v1.1]
+
+\newcommand*\ats@date{}
+\newcommand\ats@recipient{}
+\newcommand\ats@subject{}
+\newcommand\ats@opening{}
+\newcommand\ats@body{}
+\newcommand\ats@closing{}
+\newcommand*\cvdate[1]{\renewcommand*\ats@date{#1}}
+\newcommand\cvrecipient[1]{\renewcommand\ats@recipient{#1}} % lignes séparées par \\
+\newcommand\cvsubject[1]{\renewcommand\ats@subject{#1}}
+\newcommand\cvopening[1]{\renewcommand\ats@opening{#1}}
+\newcommand\cvletterbody[1]{\renewcommand\ats@body{#1}}
+\newcommand\cvclosing[1]{\renewcommand\ats@closing{#1}}
+
+% Une seule colonne : destinataire, date, objet, texte, signature.
+\newcommand\makecoverletter{%
+  \makecvheader
+  \hypersetup{pdftitle={\cvtr{Lettre de motivation}{Cover letter} - \ats@name}}%
+  \begingroup
+    \setlength{\parskip}{8pt}%
+    \par\addvspace{10pt}%
+    \ats@recipient\par
+    \ats@date\par
+    {\bfseries\cvtr{Objet~}{Subject}: \ats@subject\par}%
+    \ats@opening\par
+    \ats@body\par
+    \ats@closing\par
+    \ats@name\par
+  \endgroup}

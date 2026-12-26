@@ -4,7 +4,7 @@
 % Présentation compacte, lisible et professionnelle.
 % =====================================================================
 
-\ProvidesPackage{theme-early-career}[2026/12/24 v1.0]
+\ProvidesPackage{themes/early-career/theme-early-career}[2026/12/24 v1.0]
 
 % --- Mise en page -----------------------------------------------------
 \geometry{
@@ -17,11 +17,14 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{1pt}
 
+% --- Ordre des sections ----------------------------------------------
+\cvorder{summary,education,projects,experience,skills,languages,certifications,research,publications}
+
 % --- Couleur ----------------------------------------------------------
 \definecolor{cvaccent}{HTML}{24527A}
 
 % --- En-tête ----------------------------------------------------------
-\renewcommand*\cvheaderalign{\raggedright}
+\renewcommand*\cvheaderalign{\centering}
 
 % --- Titres des sections ---------------------------------------------
 \titleformat{\section}

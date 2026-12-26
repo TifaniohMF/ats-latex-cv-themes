@@ -57,7 +57,7 @@ Version anglaise : `\documentclass[en]{common/atscv}` avec un contenu en anglais
 
 ## Overleaf
 
-[Ouvrir dans Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/TifaniohMF/ats-latex-cv-themes/releases/download/v1.0.0/ats-latex-cv-themes.zip) (actif après la release v1.0.0).
+[Ouvrir dans Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/TifaniohMF/ats-latex-cv-themes/releases/latest/download/ats-latex-cv-themes.zip) (actif après la release v1.0.0).
 
 Importez le dépôt au format ZIP (*New Project > Upload Project*), gardez `main.tex` comme document principal
 et le compilateur pdfLaTeX.
@@ -82,3 +82,7 @@ comportement d'un logiciel de recrutement donné.
 [Utilisation](docs/fr/utilisation.md) · [Bonnes pratiques ATS](docs/fr/ats.md) ·
 [Personnalisation](docs/fr/personnalisation.md) · [FAQ](docs/fr/faq.md) ·
 [Contribuer](CONTRIBUTING.md) · [Licence MIT](LICENSE)
+
+## Lettre de motivation
+
+Assortie à chaque thème : `pdflatex letter.tex` (voir [Utilisation](docs/fr/utilisation.md)).

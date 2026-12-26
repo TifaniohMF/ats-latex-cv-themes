@@ -45,6 +45,7 @@
 
 \RequirePackage{common/atscv-i18n}
 \RequirePackage{common/atscv-macros}
+\RequirePackage{common/atscv-letter}
 
 % --- Texte lisible par une machine --------------------------------------
 \pagestyle{empty}          % aucune information en en-tête ou pied de page
