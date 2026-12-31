@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.3.0] - non publiée
+## [1.3.0] - 2026-12-31
 
 ### Ajouté
 - Exemples malgaches fictifs (stage étudiant, premier emploi), FR et EN, avec lettres.
