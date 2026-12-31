@@ -13,3 +13,11 @@ Règles : une colonne, paquets CTAN standards, exemples entièrement fictifs, au
 
 Open an issue, branch, keep the change focused, run `make test`, then open a pull request.
 Keep a single column, standard CTAN packages and fictional sample data only.
+
+## Publier une version
+
+Ajoutez la section `## [X.Y.Z] - non publiée` au CHANGELOG, commitez, puis :
+
+```bash
+bash scripts/release.sh X.Y.Z
+```

@@ -4,7 +4,7 @@ ENGINE ?= pdflatex
 THEMES := $(notdir $(wildcard themes/*))
 LANGS  := fr en
 
-.PHONY: assistant cv letter letters themes test previews clean
+.PHONY: release assistant cv letter letters themes test previews clean
 
 assistant:     ## crée votre CV en répondant à des questions
 	python3 scripts/assistant.py
@@ -28,10 +28,14 @@ themes:        ## tous les exemples, FR et EN
 test: themes letters   ## compile puis vérifie l'extraction du texte
 	python3 scripts/test_ats.py
 	python3 scripts/test_assistant.py $(ENGINE)
+	python3 scripts/test_examples.py $(ENGINE)
 
 previews: themes   ## captures PNG pour le README
 	@mkdir -p docs/previews
 	@for t in $(THEMES); do pdftoppm -r 60 -jpeg -singlefile build/$$t-fr.pdf docs/previews/$$t-fr; done
+
+release:       ## make release V=1.3.0
+	bash scripts/release.sh $(V)
 
 clean:
 	rm -rf build

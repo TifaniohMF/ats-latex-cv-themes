@@ -54,8 +54,19 @@ def main():
             ".git", "mon-cv", "build"))
         (folder / "build").mkdir()
         run(folder)
+        built = all((folder / "build" / f"{n}.pdf").exists()
+                    for n in ("main", "letter"))
         cv = text_of(folder, "main")
         letter = text_of(folder, "letter")
+        # Un CV personnel sans lettre ne doit jamais produire la lettre fictive.
+        content = folder / "mon-cv" / "letter-content.tex"
+        kept = content.read_text(encoding="utf-8")
+        content.unlink()
+        trapped = subprocess.run(
+            [ENGINE, "-interaction=nonstopmode", "-halt-on-error",
+             "-output-directory=build", "letter.tex"],
+            cwd=folder, capture_output=True).returncode == 0
+        content.write_text(kept, encoding="utf-8")
         run(folder)  # second passage : la première version doit être sauvegardée
         saved = list((folder / "mon-cv" / "sauvegardes").glob("*/cv-content.tex"))
     missing = [w for w in ("Camille Exemple", "camille_exemple@example.com",
@@ -65,6 +76,10 @@ def main():
                             "à 50%") if w not in letter]
     if cv.find("Compétences") > cv.find("Expérience"):
         missing.append("thème tech non appliqué")
+    if not built:
+        missing.append("PDF non compilés par l'assistant")
+    if trapped:
+        missing.append("la lettre fictive a été compilée")
     if not saved:
         missing.append("sauvegarde absente")
     if missing:

@@ -43,6 +43,8 @@ Vos données restent dans `mon-cv/`, ignoré par Git. L'assistant sauvegarde l'a
 Changer de thème : modifiez `\cvmytheme` dans `mon-cv/settings.tex`, ou dans `main.tex` et `letter.tex`
 si vous n'utilisez pas l'assistant.
 
+Exemples fictifs malgaches : [examples/madagascar](examples/madagascar/README.md).
+
 ## Commandes
 
 | Commande | Effet |
@@ -61,3 +63,7 @@ Aucun CV ne peut garantir de passer tous les ATS. Les tests vérifient l'extract
 [Installation](docs/fr/installation.md) · [Utilisation](docs/fr/utilisation.md) · [ATS](docs/fr/ats.md) ·
 [Personnalisation](docs/fr/personnalisation.md) · [FAQ](docs/fr/faq.md) · [Contribuer](CONTRIBUTING.md) ·
 [Licence MIT](LICENSE)
+
+## Crédits
+
+Développé avec l'aide de Claude (IA d'Anthropic) pour le code et la documentation.

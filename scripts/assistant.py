@@ -8,6 +8,7 @@ Les fichiers ne sont écrits qu'à la fin : Ctrl+C ne modifie rien.
 import datetime
 import re
 import shutil
+import subprocess
 import sys
 import unicodedata
 from pathlib import Path
@@ -221,6 +222,24 @@ def backup():
     return folder
 
 
+def compile_pdf(name):
+    """Compile name.tex dans build/ et explique l'échec éventuel."""
+    (ROOT / "build").mkdir(exist_ok=True)
+    pdf = ROOT / "build" / f"{name}.pdf"
+    done = subprocess.run(
+        ["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
+         "-output-directory=build", f"{name}.tex"],
+        cwd=ROOT, capture_output=True, encoding="utf-8", errors="replace")
+    if done.returncode == 0:
+        print(f"  OK  build/{pdf.name}")
+        return True
+    errors = [line for line in done.stdout.splitlines() if line.startswith("!")]
+    print(tr(f"  ECHEC de {name}.tex", f"  {name}.tex FAILED"))
+    print("\n".join(errors[:3]))
+    print(tr(f"  Détails : build/{name}.log", f"  Details: build/{name}.log"))
+    return False
+
+
 def main():
     global UI
     UI = choose("Langue de l'assistant / Wizard language", ["fr", "en"], "fr")
@@ -246,16 +265,21 @@ def main():
     if saved:
         print(tr("Ancienne version sauvegardée dans ",
                  "Previous version saved in ") + str(saved.relative_to(ROOT)))
-    print(tr("Compiler :", "Build:"))
-    print("  mkdir -p build")
-    print("  pdflatex -output-directory=build main.tex")
-    if letter:
-        print("  pdflatex -output-directory=build letter.tex")
+    names = ["main"] + (["letter"] if letter else [])
+    if shutil.which("pdflatex") is None:
+        print(tr("pdflatex est introuvable : voir docs/fr/installation.md. "
+                 "Vos réponses sont enregistrées.",
+                 "pdflatex not found: see docs/en/install.md. "
+                 "Your answers are saved."))
+        return 0
+    print("\n" + tr("Compilation...", "Building..."))
+    results = [compile_pdf(name) for name in names]
+    return 0 if all(results) else 1
 
 
 if __name__ == "__main__":
     try:
-        main()
+        sys.exit(main())
     except (KeyboardInterrupt, EOFError):
         print("\nAnnulé, rien n'a été écrit / Cancelled, nothing written.")
         sys.exit(1)

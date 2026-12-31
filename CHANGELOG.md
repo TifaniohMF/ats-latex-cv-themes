@@ -1,6 +1,19 @@
 # Changelog
 
-## [1.2.0] - non publiée
+## [1.3.0] - non publiée
+
+### Ajouté
+- Exemples malgaches fictifs (stage étudiant, premier emploi), FR et EN, avec lettres.
+- `scripts/release.sh` pour publier une release depuis le terminal.
+- Crédits dans les README.
+
+### Modifié
+- L'assistant compile les PDF à la fin.
+
+### Corrigé
+- La lettre fictive n'est plus imprimée avec un CV personnel.
+
+## [1.2.0] - 2026-12-26
 
 ### Ajouté
 - Assistant bilingue `scripts/assistant.py` (CV et lettre), avec sauvegarde de l'ancienne version.
@@ -10,7 +23,7 @@
 ### Modifié
 - README réécrits, avec démarrage rapide et galerie.
 
-## [1.1.0] - non publiée
+## [1.1.0] - 2026-12-26
 
 ### Ajouté
 - Lettre de motivation assortie à tous les thèmes (FR, EN, bilingue), `make letter`.

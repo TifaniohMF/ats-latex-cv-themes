@@ -12,8 +12,11 @@
 \IfFileExists{mon-cv/cv-content.tex}
   {\input{mon-cv/cv-content}}
   {\input{cv-content}}
+% Avec un CV personnel, la lettre d'exemple n'est jamais utilisée.
 \IfFileExists{mon-cv/letter-content.tex}
   {\input{mon-cv/letter-content}}
-  {\input{letter-content}}
+  {\IfFileExists{mon-cv/cv-content.tex}
+     {\errmessage{Lettre manquante : creez mon-cv/letter-content.tex (ou relancez l'assistant)}\stop}
+     {\input{letter-content}}}
 \makecoverletter
 \end{document}
